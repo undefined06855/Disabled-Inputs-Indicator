@@ -7,20 +7,15 @@ cocos2d::CCSprite* HookedGJBaseGameLayer::createIndicator(geode::ZStringView typ
     indicator->setVisible(false);
     indicator->setOpacity(230);
 
-    cocos2d::CCNode* parent = nullptr;
     if (type == "Player") {
         indicator->setZOrder(60);
-        parent = m_objectLayer;
     } else if (type == "UI") {
         auto winSize = cocos2d::CCDirector::get()->getWinSize();
         indicator->setPosition({ winSize.width / 2.f, 40.f });
-        parent = m_uiLayer;
-    } else if (type == "Player (UI)") {
-        parent = m_uiLayer;
     }
 
-    if (parent) {
-        this->runAction(geode::cocos::CallFuncExt::create([this, indicator, parent] { parent->addChild(indicator); }));
+    if (type == "Player (UI)" || type == "UI") {
+        m_uiLayer->addChild(indicator);
     }
 
     return indicator;
@@ -51,8 +46,8 @@ void HookedGJBaseGameLayer::update(float dt) {
         fields->p2Sprite->setPosition(m_player2->getPosition());
         fields->p1Sprite->removeFromParent();
         fields->p2Sprite->removeFromParent();
-        m_player1->getParent()->addChild(fields->p1Sprite);
-        m_player2->getParent()->addChild(fields->p1Sprite);
+        if (m_player1->getParent()) m_player1->getParent()->addChild(fields->p1Sprite);
+        if (m_player2->getParent()) m_player2->getParent()->addChild(fields->p1Sprite);
     } else if (fields->type == "Player (UI)") {
         fields->p1Sprite->setPosition(m_objectLayer->convertToWorldSpace(m_player1->getPosition()));
         fields->p2Sprite->setPosition(m_objectLayer->convertToWorldSpace(m_player2->getPosition()));
