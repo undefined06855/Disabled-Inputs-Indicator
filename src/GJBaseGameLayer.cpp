@@ -49,8 +49,10 @@ void HookedGJBaseGameLayer::update(float dt) {
     if (fields->type == "Player") {
         fields->p1Sprite->setPosition(m_player1->getPosition());
         fields->p2Sprite->setPosition(m_player2->getPosition());
-        fields->p1Sprite->setParent(m_player1->getParent());
-        fields->p2Sprite->setParent(m_player2->getParent());
+        fields->p1Sprite->removeFromParent();
+        fields->p2Sprite->removeFromParent();
+        m_player1->getParent()->addChild(fields->p1Sprite);
+        m_player2->getParent()->addChild(fields->p1Sprite);
     } else if (fields->type == "Player (UI)") {
         fields->p1Sprite->setPosition(m_objectLayer->convertToWorldSpace(m_player1->getPosition()));
         fields->p2Sprite->setPosition(m_objectLayer->convertToWorldSpace(m_player2->getPosition()));
