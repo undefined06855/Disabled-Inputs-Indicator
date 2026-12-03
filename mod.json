@@ -1,5 +1,5 @@
 {
-    "geode": "6.0.0-beta.2",
+    "geode": "6.1.0",
     "gd": {
         "win": "2.2091",
         "android": "2.2091",
@@ -16,5 +16,15 @@
 
     "links": {
         "source": "https://github.com/undefined06855/example-mod"
+    },
+
+    "settings": {
+        "type": {
+            "name": "Type",
+            "type": "string",
+            "description": "Player: Default, places the X on top of the player at the same z-order.\n\nUI: Puts the X indicator in the bottom middle of the screen, instead of on top of the player.\n\nPlayer (UI): A mix of the two, places the indicator on top of everything, but at the same position as the player.",
+            "default": "Player",
+            "one-of": [ "Player", "Player (UI)", "UI" ]
+        }
     }
 }
