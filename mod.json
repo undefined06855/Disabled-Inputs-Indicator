@@ -11,8 +11,8 @@
     "id": "undefined0.disabled-inputs-indicator",
     "name": "Disabled Inputs Indicator",
     "developer": "undefined0",
-    "description": "",
-    "tags": [],
+    "description": "A simple mod that shows when your inputs are disabled.",
+    "tags": [ "gameplay" ],
 
     "links": {
         "source": "https://github.com/undefined06855/Disabled-Inputs-Indicator"
